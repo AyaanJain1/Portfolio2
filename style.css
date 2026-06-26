@@ -1,0 +1,186 @@
+🎨 2. style.css (FIXED + RESPONSIVE + NEW ANIMATIONS)
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Inter;
+}
+
+body{
+background:#090909;
+color:white;
+overflow-x:hidden;
+}
+
+/* LOADER */
+#loader{
+position:fixed;
+inset:0;
+background:#090909;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+z-index:9999;
+transition:0.8s;
+}
+
+#loader.loaded{
+opacity:0;
+pointer-events:none;
+}
+
+.loader-logo{
+font-size:2rem;
+letter-spacing:8px;
+}
+
+/* PROGRESS */
+#progressBar{
+position:fixed;
+top:0;
+left:0;
+height:3px;
+width:0%;
+background:white;
+z-index:9999;
+}
+
+/* NAV */
+#navbar{
+position:fixed;
+top:20px;
+left:50%;
+transform:translateX(-50%);
+display:flex;
+justify-content:space-between;
+width:90%;
+padding:12px 25px;
+background:rgba(0,0,0,0.2);
+backdrop-filter:blur(20px);
+border-radius:20px;
+transition:0.3s;
+z-index:999;
+}
+
+#navbar.scrolled{
+top:10px;
+background:rgba(0,0,0,0.6);
+}
+
+#navbar ul{
+display:flex;
+gap:20px;
+list-style:none;
+}
+
+#navbar a{
+color:white;
+text-decoration:none;
+}
+
+/* HERO */
+.hero{
+height:100vh;
+position:relative;
+display:flex;
+align-items:center;
+justify-content:center;
+text-align:center;
+}
+
+.hero-image img{
+position:absolute;
+width:100%;
+height:100%;
+object-fit:cover;
+z-index:-2;
+}
+
+.hero-overlay{
+position:absolute;
+inset:0;
+background:rgba(0,0,0,0.6);
+z-index:-1;
+}
+
+.hero-content h1{
+font-size:4rem;
+}
+
+/* BUTTON */
+.hero-button{
+margin-top:20px;
+display:inline-block;
+padding:12px 25px;
+background:white;
+color:black;
+border-radius:30px;
+text-decoration:none;
+}
+
+/* GRID */
+.portfolio-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:20px;
+padding:60px;
+}
+
+/* CARD */
+.card{
+position:relative;
+border-radius:20px;
+overflow:hidden;
+transform-style:preserve-3d;
+transition:0.3s;
+}
+
+.card img{
+width:100%;
+height:300px;
+object-fit:cover;
+}
+
+.card-content{
+position:absolute;
+bottom:0;
+padding:20px;
+background:linear-gradient(to top,rgba(0,0,0,0.8),transparent);
+width:100%;
+}
+
+.card:hover{
+transform:scale(1.03);
+}
+
+/* REVEAL */
+.card{
+opacity:0;
+transform:translateY(40px);
+transition:0.6s;
+}
+
+.card.show{
+opacity:1;
+transform:translateY(0);
+}
+
+/* QUOTE */
+.quote-section{
+text-align:center;
+padding:120px 20px;
+}
+
+/* FOOTER */
+footer{
+text-align:center;
+padding:80px 20px;
+border-top:1px solid rgba(255,255,255,0.1);
+}
+
+/* MOBILE */
+@media(max-width:768px){
+.hero-content h1{font-size:2.5rem;}
+.portfolio-grid{padding:20px;}
+}
